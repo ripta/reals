@@ -9,18 +9,34 @@ updates:
     commit-message:
       prefix: 'go.mod: '
     groups:
-      # Split out any heavy-weights
-      most-deps:
+      # A group covers either version updates or security updates, but not both,
+      # so each one is listed twice
+      most-deps-version:
+        applies-to: version-updates
         patterns:
           - '*'
         exclude-patterns:
           # linkerd2 has broken versioning, causing 18.9.1+incompatible to get
           # incorrectly selected every time
           - 'github.com/linkerd/linkerd2'
-          # kubernetes libraries get upgraded together under the 'kubernetes' group
+          # kubernetes libraries get upgraded together under the kubernetes groups
           - 'k8s.io/*'
           - 'sigs.k8s.io/*'
-      kubernetes:
+      most-deps-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+        exclude-patterns:
+          - 'github.com/linkerd/linkerd2'
+          - 'k8s.io/*'
+          - 'sigs.k8s.io/*'
+      kubernetes-version:
+        applies-to: version-updates
+        patterns:
+          - 'k8s.io/*'
+          - 'sigs.k8s.io/*'
+      kubernetes-security:
+        applies-to: security-updates
         patterns:
           - 'k8s.io/*'
           - 'sigs.k8s.io/*'
